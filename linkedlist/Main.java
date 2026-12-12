@@ -1,5 +1,5 @@
 package linkedlist;
-import linkedlist.*;
+
 
 
  

@@ -6,5 +6,6 @@ public class Main {
         // This is a shallow copy i.e. for non primitives new obj will point to the older ones
         // So change made through one will be reflected in other
         Student Rahul= (Student) Ayush.clone();
+        System.out.println(Rahul.equals(Ayush));
     }
 }

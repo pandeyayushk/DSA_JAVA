@@ -1,6 +1,5 @@
 package StacksAndQueues;
 
-import java.util.Arrays;
 
 public class circularQueue {
     protected int[] data;

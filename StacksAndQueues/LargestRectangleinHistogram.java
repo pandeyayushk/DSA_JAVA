@@ -4,6 +4,7 @@ import java.util.Stack;
 public class LargestRectangleinHistogram {
     public static void main(String[] args) {
         int[] heights={2,1,5,6,2,3};
+        System.out.println(helper(heights));
         System.out.println(largestRectangleArea(heights));
     }
     public static  int largestRectangleArea(int[] heights) {

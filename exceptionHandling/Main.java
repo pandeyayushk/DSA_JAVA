@@ -13,6 +13,9 @@ public class Main{
             c=divide(a,b);
         }catch(Exception e){
             System.out.println(e.getMessage());
+        }finally{
+            c=a+b;
+            System.out.println(c);
         }
     }
 }

@@ -2,7 +2,6 @@ package Trees;
 
 import java.util.Scanner;
 
-import String_Builder.sB;
 
 //To make binary search tree balanced and really usefull the height difference between any two 
 //adjacent nodes must be <=1(balanced binary tree) otherwise it at a point it will start taking 
