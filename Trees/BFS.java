@@ -53,7 +53,6 @@ public class BFS {
         queue.offer(root);
         while(!queue.isEmpty()){
             Double levelSum=0.0;
-            int element=0;
             int size=queue.size();
             for(int i=0;i<size;i++){
                 TreeNode popped=queue.poll();
@@ -63,10 +62,9 @@ public class BFS {
                 if(popped.right!=null){
                     queue.offer(popped.right);
                 }
-                element++;
                 levelSum+=popped.val;
             }
-            ans.add(levelSum/element);
+            ans.add(levelSum/size);
         }
         return ans;
     }
