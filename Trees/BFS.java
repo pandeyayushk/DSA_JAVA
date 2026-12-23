@@ -68,4 +68,26 @@ public class BFS {
         }
         return ans;
     }
+
+    public TreeNode findSuccessor(TreeNode root,int key){
+        if(root==null)return null;
+        Queue<TreeNode> queue=new ArrayDeque<>();
+        queue.offer(root);
+        while(!queue.isEmpty()){
+            int size=queue.size();
+            for(int i=0;i<size;i++){
+                TreeNode popped=queue.poll();
+                if(popped.left!=null){
+                    queue.offer(popped.left);
+                }
+                if(popped.right!=null){
+                    queue.offer(popped.right);
+                }
+                if(popped.val==key){
+                    return queue.poll();
+                }
+            }
+        }
+        return null;
+    }
 }
