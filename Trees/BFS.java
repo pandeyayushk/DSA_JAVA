@@ -90,4 +90,42 @@ public class BFS {
         }
         return null;
     }
+
+    //Zig Zag traversal
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        //Implement a BFS traversal first
+        //Maitain a boolean to reverse the result each level starting from false
+        //When true reverse the level array list
+        //After each level flip the boolean
+        if(root==null)return new ArrayList<>();
+        Queue<TreeNode> queue=new ArrayDeque<>();
+        List<List<Integer>> ans=new ArrayList<>();
+        queue.offer(root);
+        boolean reversed = false;
+        while(!queue.isEmpty()){
+            List<Integer> level=new ArrayList<>();
+            int size=queue.size();
+            for(int i=0;i<size;i++){
+                TreeNode popped=queue.poll();
+                if(popped.left!=null){
+                    queue.offer(popped.left);
+                }
+                if(popped.right!=null){
+                    queue.offer(popped.right);
+                }
+                level.add(popped.val);
+            }
+            if(reversed){
+                List<Integer> reverse=new ArrayList<>();
+                for(int i=level.size()-1;i>=0;i--){
+                    reverse.add(level.get(i));
+                }
+                ans.add(reverse);
+            }else{
+                ans.add(level);
+            }
+            reversed= !reversed;
+        }
+        return ans;
+    }
 }
