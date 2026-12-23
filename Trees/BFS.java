@@ -43,4 +43,31 @@ public class BFS {
         }
         return ans;
     }
+
+
+    //Leetcode average of level sum
+    public List<Double> averageOfLevels(TreeNode root) {
+        if(root==null)return new ArrayList<>();
+        Queue<TreeNode> queue=new ArrayDeque<>();
+        List<Double> ans=new ArrayList<>();
+        queue.offer(root);
+        while(!queue.isEmpty()){
+            Double levelSum=0.0;
+            int element=0;
+            int size=queue.size();
+            for(int i=0;i<size;i++){
+                TreeNode popped=queue.poll();
+                if(popped.left!=null){
+                    queue.offer(popped.left);
+                }
+                if(popped.right!=null){
+                    queue.offer(popped.right);
+                }
+                element++;
+                levelSum+=popped.val;
+            }
+            ans.add(levelSum/element);
+        }
+        return ans;
+    }
 }
