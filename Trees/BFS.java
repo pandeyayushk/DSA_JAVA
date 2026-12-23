@@ -1,0 +1,46 @@
+package Trees;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Queue;
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+    TreeNode() {}
+    TreeNode(int val) { this.val = val; }
+    TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+   }
+}
+public class BFS {
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        //Add first element in Queue
+        //Then run a loop for queue not empty
+        //inside run another loop for queue size 
+        //add children and then pop the element
+        if(root==null)return new ArrayList<>();
+        Queue<TreeNode> queue=new ArrayDeque<>();
+        List<List<Integer>> ans=new ArrayList<>();
+        queue.offer(root);
+        while(!queue.isEmpty()){
+            List<Integer> level=new ArrayList<>();
+            int size=queue.size();
+            for(int i=0;i<size;i++){
+                TreeNode popped=queue.poll();
+                if(popped.left!=null){
+                    queue.offer(popped.left);
+                }
+                if(popped.right!=null){
+                    queue.offer(popped.right);
+                }
+                level.add(popped.val);
+            }
+            ans.add(level);
+        }
+        return ans;
+    }
+}
