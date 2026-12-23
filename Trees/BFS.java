@@ -147,4 +147,34 @@ public class BFS {
         }
         return ans;
     }
+
+    public List<List<Integer>> levelOrderBottom(TreeNode root) {
+        if (root == null)
+            return new ArrayList<>();
+
+        // Find a way to go form bottom to up in the stack
+        // We have to go on with normal bfs
+        // Reverse the final prepared ans list
+        // For more optimal approach add each level at index zero
+
+        Queue<TreeNode> queue = new ArrayDeque<>();
+        List<List<Integer>> ans = new ArrayList<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            List<Integer> level = new ArrayList<>();
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode popped = queue.poll();
+                if (popped.left != null) {
+                    queue.offer(popped.left);
+                }
+                if (popped.right != null) {
+                    queue.offer(popped.right);
+                }
+                level.add(popped.val);
+            }
+            ans.add(0, level);
+        }
+        return ans;
+    }
 }
