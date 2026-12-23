@@ -84,7 +84,7 @@ public class BFS {
                     queue.offer(popped.right);
                 }
                 if(popped.val==key){
-                    return queue.poll();
+                    return queue.peek();
                 }
             }
         }
