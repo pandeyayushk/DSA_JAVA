@@ -25,6 +25,27 @@ class TreeNode {
     }
 }
 
+class Node {
+    public int val;
+    public Node left;
+    public Node right;
+    public Node next;
+
+    public Node() {
+    }
+
+    public Node(int _val) {
+        val = _val;
+    }
+
+    public Node(int _val, Node _left, Node _right, Node _next) {
+        val = _val;
+        left = _left;
+        right = _right;
+        next = _next;
+    }
+}
+
 public class BFS {
     public List<List<Integer>> levelOrder(TreeNode root) {
         // Add first element in Queue
@@ -176,5 +197,50 @@ public class BFS {
             ans.add(0, level);
         }
         return ans;
+    }
+
+    public Node connect(Node root) {
+        if (root == null)
+            return null;
+        // Root node next pointer will always be null
+        // Start with taking a null right node at everylevel
+        // then store the current node as right node
+        // add the right child in the queue first
+        Queue<Node> queue = new ArrayDeque<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            Node rightNode = null;
+            for (int i = 0; i < size; i++) {
+                Node popped = queue.poll();
+                if (popped.right != null) {
+                    queue.offer(popped.right);
+                }
+                if (popped.left != null) {
+                    queue.offer(popped.left);
+                }
+                popped.next = rightNode;
+                rightNode = popped;
+            }
+        }
+        return root;
+    }
+
+    public Node connectOptimal(Node root) {
+        if (root == null)
+            return null;
+        Node leftMost = root;
+        while (leftMost.left != null) {
+            Node current = leftMost;
+            while (current != null) {
+                current.left.next = current.right;
+                if (current.next != null) {
+                    current.right.next = current.next.left;
+                }
+                current = current.next;
+            }
+            leftMost = leftMost.left;
+        }
+        return root;
     }
 }
