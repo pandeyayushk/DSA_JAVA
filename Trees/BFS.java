@@ -243,4 +243,30 @@ public class BFS {
         }
         return root;
     }
+
+    public List<Integer> rightSideView(TreeNode root) {
+        if (root == null)
+            return new ArrayList<>();
+        // Perform bfs
+        // Add only the first element of the level in the ans
+        Queue<TreeNode> queue = new ArrayDeque<>();
+        List<Integer> ans = new ArrayList<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode popped = queue.poll();
+                if (popped.right != null) {
+                    queue.offer(popped.right);
+                }
+                if (popped.left != null) {
+                    queue.offer(popped.left);
+                }
+                if (i == 0) {
+                    ans.add(popped.val);
+                }
+            }
+        }
+        return ans;
+    }
 }
