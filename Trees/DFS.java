@@ -64,4 +64,22 @@ public class DFS {
         int depth = Math.max(left, right) + 1;
         return depth;
     }
+
+    // Making node using middle elements
+    // Left side of array will always be smaller
+    // Right side of array will always be bigger
+    public TreeNode sortedArrayToBST(int[] nums) {
+        TreeNode root = insertSortedArray(nums, 0, nums.length - 1);
+        return root;
+    }
+
+    private TreeNode insertSortedArray(int[] nums, int start, int end) {
+        if (start > end)
+            return null;
+        int mid = start + (end - start) / 2;
+        TreeNode node = new TreeNode(nums[mid]);
+        node.left = insertSortedArray(nums, start, mid - 1);
+        node.right = insertSortedArray(nums, mid + 1, end);
+        return node;
+    }
 }
