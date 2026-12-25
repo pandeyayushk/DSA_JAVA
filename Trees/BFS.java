@@ -309,4 +309,42 @@ public class BFS {
         return false;
 
     }
+
+    public boolean isCousinsOptimal(TreeNode root, int x, int y) {
+        TreeNode xx = findNode(root, x);
+        TreeNode yy = findNode(root, y);
+
+        return (level(root, xx, 0) == level(root, yy, 0) && !isSibling(root, xx, yy));
+
+    }
+
+    private TreeNode findNode(TreeNode root, int x) {
+        if (root == null)
+            return null;
+        if (root.val == x)
+            return root;
+        TreeNode n = findNode(root.left, x);
+        if (n != null)
+            return n;
+        return findNode(root.right, x);
+    }
+
+    private int level(TreeNode root, TreeNode target, int level) {
+        if (root == null)
+            return 0;
+        if (root == target)
+            return level;
+        int l = level(root.left, target, level + 1);
+        if (l != 0)
+            return l;
+        return level(root.right, target, level + 1);
+    }
+
+    private boolean isSibling(TreeNode root, TreeNode x, TreeNode y) {
+        if (root == null)
+            return false;
+
+        return ((root.left == x && root.right == y) || (root.left == y && root.right == x)
+                || isSibling(root.left, x, y) || isSibling(root.right, x, y));
+    }
 }
