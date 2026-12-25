@@ -269,4 +269,44 @@ public class BFS {
         }
         return ans;
     }
+
+    public boolean isCousinsBruteForce(TreeNode root, int x, int y) {
+        if (root == null)
+            return false;
+
+        // Perform bfs algo and find the values in a level
+
+        Queue<TreeNode> queue = new ArrayDeque<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            int found = 0;
+            for (int i = 0; i < size; i++) {
+                TreeNode popped = queue.poll();
+                if (popped.left != null && popped.right != null) {
+                    if (popped.left.val == x && popped.right.val == y)
+                        return false;
+                    if (popped.left.val == y && popped.right.val == x)
+                        return false;
+                }
+                if (popped.left != null) {
+                    queue.offer(popped.left);
+                }
+                if (popped.right != null) {
+                    queue.offer(popped.right);
+                }
+                if (popped.val == x) {
+                    found++;
+                }
+                if (popped.val == y) {
+                    found++;
+                }
+                System.out.println(i + " time:" + popped.val + "val" + found);
+                if (found == 2)
+                    return true;
+            }
+        }
+        return false;
+
+    }
 }
