@@ -38,4 +38,21 @@ public class DFS {
         diameter = Math.max(dia, diameter);
         return Math.max(leftHeight, rightHeight) + 1;
     }
+
+    public TreeNode invertTree(TreeNode root) {
+        // Swap Left child then right child then the node
+        // That is basic postorder
+        if (root == null)
+            return null;
+        invertTree(root.left);
+        invertTree(root.right);
+        swap(root);
+        return root;
+    }
+
+    private void swap(TreeNode root) {
+        TreeNode temp = root.left;
+        root.left = root.right;
+        root.right = temp;
+    }
 }
