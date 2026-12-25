@@ -3,6 +3,7 @@ package Trees;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
@@ -346,5 +347,34 @@ public class BFS {
 
         return ((root.left == x && root.right == y) || (root.left == y && root.right == x)
                 || isSibling(root.left, x, y) || isSibling(root.right, x, y));
+    }
+
+    public boolean isSymmetric(TreeNode root) {
+        // Add in the queue in the order left.left then right.right then left.right and
+        // then
+        // right.left
+        // Use linkedlist queue to support null entry(ArrayDeque does not support null
+        // entries)
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root.left);
+        queue.offer(root.right);
+        while (!queue.isEmpty()) {
+            TreeNode Left = queue.poll();
+            TreeNode Right = queue.poll();
+            if (Left == null && Right == null) {
+                continue;
+            }
+            if (Left == null || Right == null) {
+                return false;
+            }
+            if (Left.val != Right.val) {
+                return false;
+            }
+            queue.offer(Left.left);
+            queue.offer(Right.right);
+            queue.offer(Left.right);
+            queue.offer(Right.left);
+        }
+        return true;
     }
 }
