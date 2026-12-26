@@ -82,4 +82,24 @@ public class DFS {
         node.right = insertSortedArray(nums, mid + 1, end);
         return node;
     }
+
+    public boolean isValidBST(TreeNode root) {
+        // Traverse in preorder dfs
+        // For everylevel maintain the range in which the node value should lie in
+        // Update low with node value while going right
+        // Update high with node value while going left
+        return compare(root, null, null);
+    }
+
+    private boolean compare(TreeNode root, Integer low, Integer high) {
+        if (root == null)
+            return true;
+        if (low != null && root.val <= low)
+            return false;
+        if (high != null && root.val >= high)
+            return false;
+        boolean Left = compare(root.left, low, root.val);
+        boolean Right = compare(root.right, root.val, high);
+        return Left && Right;
+    }
 }
