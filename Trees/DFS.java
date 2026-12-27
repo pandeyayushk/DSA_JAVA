@@ -102,4 +102,22 @@ public class DFS {
         boolean Right = compare(root.right, root.val, high);
         return Left && Right;
     }
+
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        //Start searching from top
+        //if node equls to one of the required one return the node
+        //Recurse for left and right subtree of node
+        //If both are not null that means the current node is ans
+        //If either is null that means the node not found is in a subtree of the node which 
+        //is found so just return the not null value
+        if (root == null)
+            return null;
+        if (root == p || root == q)
+            return root;
+        TreeNode Left = lowestCommonAncestor(root.left, p, q);
+        TreeNode Right = lowestCommonAncestor(root.right, p, q);
+        if (Left != null && Right != null)
+            return root;
+        return (Left != null) ? Left : Right;
+    }
 }
