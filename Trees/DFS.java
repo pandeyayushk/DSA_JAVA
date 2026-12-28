@@ -1,6 +1,8 @@
 package Trees;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 class TreeNode {
     int val;
@@ -106,12 +108,13 @@ public class DFS {
     }
 
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        //Start searching from top
-        //if node equls to one of the required one return the node
-        //Recurse for left and right subtree of node
-        //If both are not null that means the current node is ans
-        //If either is null that means the node not found is in a subtree of the node which 
-        //is found so just return the not null value
+        // Start searching from top
+        // if node equls to one of the required one return the node
+        // Recurse for left and right subtree of node
+        // If both are not null that means the current node is ans
+        // If either is null that means the node not found is in a subtree of the node
+        // which
+        // is found so just return the not null value
         if (root == null)
             return null;
         if (root == p || root == q)
@@ -124,9 +127,10 @@ public class DFS {
     }
 
     int count = 0;
+
     public int kthSmallest(TreeNode root, int k) {
-        //This is basically In order travesal
-        //It give the sorted array and then take the kth element in that
+        // This is basically In order travesal
+        // It give the sorted array and then take the kth element in that
         TreeNode ans = getNode(root, k);
         return ans.val;
     }
@@ -161,5 +165,58 @@ public class DFS {
         root.right = buildTree(Arrays.copyOfRange(preorder, idx + 1, preorder.length),
                 Arrays.copyOfRange(inorder, idx + 1, inorder.length));
         return root;
+    }
+
+    public boolean hasPathSum(TreeNode root, int targetSum) {
+        // Recurse till leaf node and substract from the target
+        // At the end check if current target is equal to leaf node value
+        if (root == null)
+            return false;
+        if (root.left == null && root.right == null)
+            return targetSum == root.val;
+        return hasPathSum(root.left, targetSum - root.val) || hasPathSum(root.right, targetSum - root.val);
+    }
+
+    public int sumNumbers(TreeNode root) {
+        // We can basically first create a helper to get the number representation
+        // Then after getting the numbers we can parse into int and add to get ans
+        List<String> ans = new ArrayList<>();
+        getNum(root, ans, "");
+        int soln = 0;
+        for (String s : ans) {
+            soln += Integer.parseInt(s);
+        }
+        return soln;
+    }
+
+    private void getNum(TreeNode root, List<String> ans, String num) {
+        if (root == null) {
+            return;
+        }
+        num += root.val;
+        if (root.left == null && root.right == null) {
+            ans.add(num);
+            return;
+        }
+        getNum(root.left, ans, num);
+        getNum(root.right, ans, num);
+    }
+
+    public int sumNumbersOptimal(TreeNode root) {
+        // We can basically first create a helper to get the number representation
+        // Then after getting the numbers we can parse into int and add to get ans
+        // For more optimised way we can directly get the numbers as int
+        return getNumOptimal(root, 0);
+    }
+
+    private int getNumOptimal(TreeNode root, int num) {
+        if (root == null) {
+            return 0;
+        }
+        num = num * 10 + root.val;
+        if (root.left == null && root.right == null) {
+            return num;
+        }
+        return getNumOptimal(root.left, num) + getNumOptimal(root.right, num);
     }
 }
