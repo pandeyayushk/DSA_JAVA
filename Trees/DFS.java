@@ -1,5 +1,7 @@
 package Trees;
 
+import java.util.Arrays;
+
 class TreeNode {
     int val;
     TreeNode left;
@@ -139,5 +141,25 @@ public class DFS {
         if (k == count)
             return root;
         return getNode(root.right, k);
+    }
+
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        if (preorder.length == 0) {
+            return null;
+        }
+        int r = preorder[0];
+        int idx = 0;
+        for (int i = 0; i < inorder.length; i++) {
+            if (inorder[i] == r) {
+                idx = i;
+                break;
+            }
+        }
+
+        TreeNode root = new TreeNode(r);
+        root.left = buildTree(Arrays.copyOfRange(preorder, 1, idx + 1), Arrays.copyOfRange(inorder, 0, idx));
+        root.right = buildTree(Arrays.copyOfRange(preorder, idx + 1, preorder.length),
+                Arrays.copyOfRange(inorder, idx + 1, inorder.length));
+        return root;
     }
 }
