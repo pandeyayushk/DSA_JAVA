@@ -120,4 +120,24 @@ public class DFS {
             return root;
         return (Left != null) ? Left : Right;
     }
+
+    int count = 0;
+    public int kthSmallest(TreeNode root, int k) {
+        //This is basically In order travesal
+        //It give the sorted array and then take the kth element in that
+        TreeNode ans = getNode(root, k);
+        return ans.val;
+    }
+
+    private TreeNode getNode(TreeNode root, int k) {
+        if (root == null)
+            return null;
+        TreeNode Left = getNode(root.left, k);
+        if (Left != null)
+            return Left;
+        count++;
+        if (k == count)
+            return root;
+        return getNode(root.right, k);
+    }
 }
