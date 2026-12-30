@@ -256,4 +256,19 @@ public class DFS {
                 stack.push(removed.right);
         }
     }
+
+    public int sumOfLeftLeaves(TreeNode root) {
+        // Use postorder
+        // If root is null return 0
+        // Check for left node and if its a leaf and then add it to the sum
+        if (root == null) {
+            return 0;
+        }
+        int a = sumOfLeftLeaves(root.left);
+        int b = sumOfLeftLeaves(root.right);
+        if (root.left != null && root.left.right == null && root.left.left == null) {
+            return root.left.val + a + b;
+        }
+        return a + b;
+    }
 }
