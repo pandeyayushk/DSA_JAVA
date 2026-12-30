@@ -3,6 +3,7 @@ package Trees;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Stack;
 
 class TreeNode {
     int val;
@@ -218,5 +219,41 @@ public class DFS {
             return num;
         }
         return getNumOptimal(root.left, num) + getNumOptimal(root.right, num);
+    }
+
+    int ans = Integer.MIN_VALUE;
+
+    public int maxPathSum(TreeNode root) {
+        getMaxSum(root);
+        return ans;
+    }
+
+    private int getMaxSum(TreeNode root) {
+        if (root == null)
+            return 0;
+        int Left = getMaxSum(root.left);
+        int Right = getMaxSum(root.right);
+        Left = Math.max(0, Left);
+        Right = Math.max(0, Right);
+        int sum = Left + Right + root.val;
+        ans = Math.max(ans, sum);
+        return Math.max(Left, Right) + root.val;
+    }
+
+    void dfsStack(TreeNode node) {
+        // Preorder
+        if (node == null)
+            return;
+        Stack<TreeNode> stack = new Stack<>();
+
+        stack.push(node);
+        while (!stack.isEmpty()) {
+            TreeNode removed = stack.pop();
+
+            if (removed.right != null)
+                stack.push(removed.right);
+            if (removed.left != null)
+                stack.push(removed.right);
+        }
     }
 }
