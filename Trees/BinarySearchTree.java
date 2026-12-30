@@ -1,6 +1,13 @@
 package Trees;
 
 import java.util.Scanner;
+class ListNode {
+    int val;
+    ListNode next;
+    ListNode() {}
+    ListNode(int val) { this.val = val; }
+    ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+}
 
 
 //To make binary search tree balanced and really usefull the height difference between any two 
@@ -161,5 +168,36 @@ public class BinarySearchTree {
         bst.preOrder();
         bst.inOrder();
         bst.postOrder();
+    }
+
+    public TreeNode sortedListToBST(ListNode head) {
+        int length = getLength(head);
+        TreeNode root = makeTree(head, 0, length - 1);
+        return root;
+    }
+
+    private int getLength(ListNode head) {
+        int length = 0;
+        ListNode temp = head;
+        while (temp != null) {
+            temp = temp.next;
+            length++;
+        }
+        return length;
+    }
+
+    private TreeNode makeTree(ListNode head, int s, int e) {
+        if (s > e)
+            return null;
+
+        int mid = s + (e - s) / 2;
+        ListNode temp = head;
+        for (int i = 0; i < mid; i++) {
+            temp = temp.next;
+        }
+        TreeNode node = new TreeNode(temp.val);
+        node.left = makeTree(head, s, mid - 1);
+        node.right = makeTree(head, mid + 1, e);
+        return node;
     }
 }
