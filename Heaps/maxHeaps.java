@@ -83,4 +83,12 @@ public class maxHeaps<T extends Comparable<T>> {
     public int size() {
         return list.size();
     }
+
+    public ArrayList<T> heapSort() {
+        ArrayList<T> sorted = new ArrayList<>();
+        while (!list.isEmpty()) {
+            sorted.add(this.remove());
+        }
+        return sorted;
+    }
 }
